@@ -1,0 +1,48 @@
+﻿@model IEnumerable<ali14.Models.Item>
+
+@{
+    ViewData["Title"] = "العناصر";
+}
+
+<h1>العناصر</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">إنشاء عنصر جديد</a>
+  
+</p>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>رقم الكتاب</th>
+            <th>الاسم</th>
+            <th>الوصف</th>
+            <th>الإجراءات</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null && Model.Any())
+        {
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Id</td>
+                    <td>@item.BookNumber</td>
+                    <td>@item.Name</td>
+                    <td>@item.Description</td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-primary">تعديل</a>
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger" onclick="return confirm('هل أنت متأكد من الحذف؟')">حذف</a>
+                    </td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="5" class="text-center">لا توجد بيانات. اضغط على "إضافة بيانات تجريبية"</td>
+            </tr>
+        }
+    </tbody>
+</table>
